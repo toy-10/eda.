@@ -1,0 +1,314 @@
+exp 02................................
+
+
+ import pandas as pd
+ import matplotlib.pyplot as plt
+ import seaborn as sns
+ try:
+    df = pd.read_csv("/content/sample_data/email_data.csv")
+    print("Data Loaded Successfully")
+    print(df.head())
+    df['Date'] = pd.to_datetime(df['Date'], errors='coerce')
+    df = df.dropna(subset=['Date'])
+    df['Day'] = df['Date'].dt.day_name()
+    df['Hour'] = df['Date'].dt.hour
+    print("\nDataset Description:")
+    print(df.describe(include='all'))
+    print("\nSender Frequency:")
+    print(df['Sender'].value_counts())
+    sns.countplot(data=df, x='Day', order=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'])
+    plt.title('Email Count by Day')
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.show()
+    sns.histplot(data=df, x='Hour', bins=24, kde=True)
+    plt.title('Email Frequency by Hour')
+    plt.tight_layout()
+    plt.show()
+    sns.countplot(data=df, x='Has Attachments')
+    plt.title('Attachment Distribution')
+    plt.tight_layout()
+    plt.show()
+    print("\nInsights:")
+    print("\nMost Frequent Senders:")
+    print(df['Sender'].value_counts().head())
+    print("\nPeak Email Hour:", df['Hour'].mode()[0])
+    print("Day with Most Emails:", df['Day'].mode()[0])
+    print("✉ Average Email Body Length:", df['Body Length'].mean())
+    print("Attachment Distribution (%):")
+    print(df['Has Attachments'].value_counts(normalize=True) * 100)
+ except FileNotFoundError:
+    print("Error: The file 'email_data.csv' was not found. Please check the file path.")
+ except KeyError as e:
+    print(f"Error: Missing column in the CSV file: {e}")
+ except Exception as e:
+    print(f"An unexpected error occurred: {e}")
+
+
+.............................................................
+ex no03
+
+
+import numpy as np
+a = np.array([1, 2, 3, 4])
+b = np.array([[1, 2], [3, 4]])
+print("Shape of a:", a.shape)
+print("Dimensions of b:", b.ndim)
+print("Data type of a:", a.dtype)
+print("a + 2:", a + 2)
+print("a * 3:", a * 3)
+print("Mean of a:", np.mean(a))
+print("Square root of a:", np.sqrt(a))
+import pandas as pd
+data = {
+   'Name': ['Alice', 'Bob', 'Charlie'],
+   'Marks': [85, 90, 78],
+   'Age': [20, 21, 19]
+}
+df = pd.DataFrame(data)
+print("Head:\n", df.head())
+print("\nDescription:\n", df.describe())
+print("\nAverage Marks:", df['Marks'].mean())
+print("\nStudents with marks > 80:\n", df[df['Marks'] > 80])
+df.loc[1, 'Marks'] = 95
+print("\nUpdated DataFrame:\n", df)
+import matplotlib.pyplot as plt
+x = [1, 2, 3, 4]
+y = [10, 20, 25, 30]
+plt.plot(x, y, color='orange')
+plt.title("Simple Line Plot")
+plt.xlabel("X-axis")
+plt.ylabel("Y-axis")
+plt.show()
+students = ['Alice', 'Bob', 'Charlie']
+marks = [85, 95, 78]
+plt.bar(students, marks, color='orange')
+plt.title("Student Marks")
+plt.ylabel("Marks")
+plt.show()
+ages = [20, 21, 19, 22, 20, 21, 22, 19]
+plt.hist(ages, bins=4, color='orange')
+plt.title("Age Distribution")
+plt.xlabel("Age")
+plt.ylabel("Frequency")
+plt.show()
+..............................
+ex no 04
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import statsmodels.api as sm
+
+mtcars = sm.datasets.get_rdataset("mtcars", "datasets").data
+print(mtcars.head())
+
+mtcars_selected = mtcars [["mpg", "cyl", "hp"]]
+print(mtcars_selected.head())
+
+mtcars_filtered = mtcars [mtcars ["mpg"] > 20]
+print(mtcars_filtered.head())
+
+mtcars_clean = mtcars[(mtcars ["mpg"] > 20) & (mtcars ["cyl"] == 4)][["mpg", "hp", "wt"]]
+print(mtcars_clean.head())
+
+mtcars_with_na = mtcars.copy()
+mtcars_with_na.iloc[0:3, mtcars_with_na.columns.get_loc("mpg")] = None
+cleaned_data = mtcars_with_na.dropna()
+print(cleaned_data.head())
+
+plt.scatter(mtcars["mpg"], mtcars["hp"], c="blue")
+plt.title("MPG vs Horsepower")
+plt.xlabel("MPG")
+plt.ylabel("Horsepower")
+plt.show()
+
+plt.hist(mtcars ["mpg"], color="skyblue")
+plt.title("Histogram of MPG")
+plt.xlabel("MPG")
+plt.show()
+
+sns.boxplot(x="cyl", y="mpg", data=mtcars, palette="Greens")
+plt.title("MPG by Cylinder")
+plt.show()
+
+mtcars["cyl"].value_counts().plot(kind="bar", color="orange")
+plt.title("Cylinder Counts")
+plt.xlabel("Cylinders")
+plt.show()
+..............................................................
+ex no 05
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+data = [29, 30, 31, 32, 34, 36, 35, 33, 30, 28, 27, 29, 31, 32, 34, 36, 38, 39, 37, 35, 33, 30, 28, 30]
+dates = pd.date_range(start="2020-01", periods=len(data), freq="M")
+ts_data = pd. Series (data, index=dates)
+ts_data.plot(title="Monthly Temperature", color="blue")
+plt.ylabel("Temperature")
+plt.show()
+from statsmodels.tsa.seasonal import seasonal_decompose
+decomp = seasonal_decompose(ts_data, model="additive", period=12)
+decomp.plot()
+plt.show()
+sns.lineplot(x=ts_data.index.month, y=ts_data.values, marker="o")
+plt.title("Seasonal Plot")
+plt.xlabel("Month")
+plt.ylabel("Temperature")
+plt.show()
+..............................................................
+ex no 06
+
+# Step 1: Install Libraries (run once)
+!pip install plotly pandas
+
+# Step 2: Import Libraries
+import plotly.express as px
+import pandas as pd
+
+# Step 3: Load Sample Geographic Dataset (US Agriculture Exports)
+df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/2011_us_ag_exports.csv")
+
+# Step 4: Display Data
+print(df.head())
+
+# Step 5: Create Interactive Choropleth Map
+fig = px.choropleth(
+    df,
+    locations='code',               # state codes like CA, TX, NY
+    locationmode='USA-states',      # tells plotly to use US states
+    color='total exports',          # color based on total exports
+    hover_name='state',             # show state name on hover
+    scope='usa',                    # restrict map to USA
+    title='US Agriculture Exports by State (2011)',
+    color_continuous_scale='Viridis'  # color theme
+)
+
+# Step 6: Show Map (hover, zoom, pan, click)
+fig.show()
+.....................................................
+ex no 07
+# Step 1: Install libraries
+!pip install plotly pandas
+
+# Step 2: Import libraries
+import plotly.express as px
+import pandas as pd
+
+# Step 3: Load sample world data
+df = px.data.gapminder().query("year == 2007")
+
+# Step 4: Create world map
+fig = px.choropleth(
+    df,
+    locations="iso_alpha",
+    color="gdpPercap",
+    hover_name="country",
+    title="World GDP per Capita (2007)",
+    color_continuous_scale="Viridis"
+)
+
+fig.show()
+............................................................
+ex no08
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Step 3: Load the uploaded file
+filename = list(uploaded.keys())[0]  # Automatically get the uploaded file name
+df = pd.read_csv(filename)
+print(df.head())
+
+# Step 4: Basic Info
+print(df.info())
+print(df.describe())
+print(df.isnull().sum())
+
+# Step 5: Univariate Analysis
+sns.countplot(x='quality', data=df)
+plt.title('Wine Quality Distribution')
+plt.show()
+
+# Step 6: Correlation Heatmap
+plt.figure(figsize=(10,6))
+sns.heatmap(df.corr(), annot=True, cmap='coolwarm')
+plt.title('Feature Correlation Heatmap')
+plt.show()
+
+# Step 7: Alcohol vs Quality
+sns.scatterplot(x='alcohol', y='quality', data=df)
+plt.title('Alcohol vs Quality')
+plt.show()
+
+# Step 8: Boxplot for Outlier Detection
+sns.boxplot(data=df, orient='h')
+plt.title('Boxplot for All Features')
+plt.show()
+
+...........................................................
+ex no 09
+
+# Step 1: Load Libraries
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Step 2: Load Dataset (built-in Titanic dataset from seaborn)
+df = sns.load_dataset('titanic')
+print("✅ Dataset Loaded Successfully!")
+print(df.head())
+
+# Step 3: Understand Data Structure
+print("\n--- Dataset Info ---")
+print(df.info())
+print("\n--- Summary Statistics ---")
+print(df.describe())
+print("\n--- Missing Values ---")
+print(df.isnull().sum())
+
+# Step 4: Data Cleaning
+df.drop(['deck'], axis=1, inplace=True)  # Drop 'deck' due to many missing values
+df['age'].fillna(df['age'].median(), inplace=True)  # Fill missing ages
+df['embarked'].fillna(df['embarked'].mode()[0], inplace=True)  # Fill missing embarkation
+print("\n✅ Data cleaned successfully!")
+
+# Step 5: Univariate Analysis
+plt.figure(figsize=(6,4))
+sns.countplot(x='survived', data=df, palette='Set2')
+plt.title('Survival Count')
+plt.show()
+
+plt.figure(figsize=(6,4))
+sns.histplot(df['age'], bins=30, kde=True, color='skyblue')
+plt.title('Age Distribution of Passengers')
+plt.show()
+
+# Step 6: Bivariate Analysis
+plt.figure(figsize=(6,4))
+sns.barplot(x='sex', y='survived', data=df, palette='pastel')
+plt.title('Survival Rate by Gender')
+plt.show()
+
+plt.figure(figsize=(6,4))
+sns.boxplot(x='pclass', y='age', data=df, palette='Set3')
+plt.title('Age Distribution by Passenger Class')
+plt.show()
+
+# Step 7: Correlation Heatmap
+plt.figure(figsize=(10,6))
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap='coolwarm')
+plt.title('Feature Correlation Heatmap')
+plt.show()
+
+# Step 8: Summary Insights
+print("\n--- ANALYSIS REPORT ---")
+print("1️⃣ Majority of passengers were from Class 3.")
+print("2️⃣ Females had a significantly higher survival rate than males.")
+print("3️⃣ Younger passengers had better chances of survival.")
+print("4️⃣ Higher-class passengers had better survival odds.")
+print("5️⃣ Age and Fare show mild correlation with survival.")
+
+
